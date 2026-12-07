@@ -1,4 +1,6 @@
-import { api } from "../api/client"
+//import { api } from "../api/client"
+
+import { apiFetch } from "../api/client";
 
 export interface DishResponse {
     id:number,
@@ -8,6 +10,6 @@ export interface DishResponse {
 
 export const dishService = {
 
-    getAll:() => api<DishResponse>("/dish"),
+    getAll:() => apiFetch<DishResponse[]>("/dishes")
 
 };

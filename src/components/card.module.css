@@ -1,0 +1,29 @@
+.card{
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    text-align: left;
+    padding: var(--space-4);
+    position: relative;
+    box-shadow: var(--normal-shadow);
+}
+
+.card::before{
+    content: '';
+    display: block;
+    margin: var(--space-2) 0;
+    width: 30px;
+    background-color: var(--details-color);
+    height: 5px;
+    border-radius: 5px;
+}
+
+.cardTitle{
+    font-size: var(--space-6);
+    font-family: var(--title-family);
+    font-weight: var(--title-font-weight);
+}
+
+.cardDescription{
+    font-size: var(--text-size);
+    color: var(--text-color);
+}

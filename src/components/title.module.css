@@ -1,0 +1,18 @@
+.title{
+    font-size: var(--title-size);
+    font-weight: var(--title-font-weight);
+    font-family: var(--title-family);
+    color: var(--title-color);
+}
+
+.subtitle{
+    font-size: var(--text-size);
+    color: var(--text-color);
+}
+
+.titleBox{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    text-align: left;
+}
