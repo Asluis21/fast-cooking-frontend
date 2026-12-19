@@ -6,6 +6,7 @@ export interface DishResponse {
     id:number,
     name:string,
     description:string,
+    region:string,
 }
 
 export const dishService = {

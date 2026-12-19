@@ -3,6 +3,8 @@ import { ApiError } from "../classes/ApiError";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "../components/Card";
 import { Title } from "../components/Title";
+import { Link } from "../components/Link";
+import { FaPlus } from "react-icons/fa";
 
 
 export function DishesPage(){
@@ -31,22 +33,42 @@ export function DishesPage(){
     console.log(data)
 
     return (
+        <>
 
+        <div className="row mt-4">
+            <Title 
+                title="Dishes" 
+                subtitle="Every dish fast and easy to you"/>
+        
+        </div>
+        
+        <div className="row my-4">
+            <div className="col-12">
+                <div className="d-flex justify-content-end">
+                    <Link 
+                        text="Create new Dish" 
+                        buttonMode={true}
+                        icon={FaPlus} 
+                        redirectTo="/save" />
+                </div>
+            </div>
+        </div>
 
         <div className="row g-3">
-            
-            <div className="my-4">
-                <Title title="Dishes" subtitle="Every dish fast and easy to you"/>
-            </div>
+
 
             {data.map(d => (
-            <div className="col-12 col-sm-6 col-md-4" key={d.id}>
-                <Card 
-                    title={d.name} 
-                    description={d.description}
-                    /> 
-            </div>
+            
+                <div className="col-12 col-sm-6 col-md-4" key={d.id}>
+                    <Card 
+                        title={d.name} 
+                        description={d.description}
+                        region={d.region.charAt(0) + d.region.substring(1).toLowerCase()}
+                        /> 
+                </div>
             ))}
         </div>
+
+        </>
     )
 }

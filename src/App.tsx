@@ -1,12 +1,18 @@
 import './App.css'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { DishesPage } from './pages/DishesPage'
+import { SaveDishPage } from './pages/SaveDishPage'
 
 function App() {
 
   return (
 
     <div className='container'>
-      <DishesPage/>
+      <Routes>
+        <Route path="/" element={<Navigate to="/dishes" replace />} />
+        <Route path="/dishes" element={<DishesPage />} />
+        <Route path="/save-dish" element={<SaveDishPage />} />
+      </Routes>
     </div>
   )
 }
