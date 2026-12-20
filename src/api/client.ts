@@ -1,47 +1,17 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+import { ApiError } from "../classes/ApiError";
 
-export class ApiError extends Error {
-    status: number;
-    data: unknown;
+const baseURL = import.meta.env.VITE_BASE_URL ?? "http://localhost:8080";
 
-    constructor(status: number, data:unknown){
-        super(`Request failed with status ${status}`);
-        this.status=status;
-        this.data=data;
-    }
-}
+console.log(baseURL);
 
-export function apiFetch(
-    path:string,
-    options: RequestInit = {}
-) : Promise<Response>{
+export function apiFetch<T>(path : string):Promise<T>{
 
-    const url = `${API_BASE_URL.replace(/\/$/, "")}/${path.replace(/^\//, "")}`;
-    
-    const headers = new Headers(options.headers);
-    const hasJsonBody = typeof options.body === "string";
-
-    if (hasJsonBody && !headers.has("Content-Type")){
-        headers.set("Content-Tye", "application/json");
-    }
-
-    return fetch(url, {...options, headers})
-}
-
-export async function api<T>(
-    path:string, 
-    {body, ...options}: Omit<RequestInit, "body"> & {body?:unknown} = {}
-): Promise<T> {
-    
-    const res = await apiFetch(path, {
-            ...options,
-            body: body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
-    })
-
-    const isJson = res.headers.get("content-type")?.includes("application/json");
-    const data = res.status === 204 ? undefined : isJson ? await res.json() : await res.text();
-
-    if(!res.ok) throw new ApiError(res.status, data);
-
-    return data as T;
+    return fetch(`${baseURL}${path}`).then(async r => 
+    {
+        if(!r.ok) {
+            const data = await r.json().catch(() => null);
+            throw new ApiError(r.status, data);
+        }
+        return r.json();
+    });
 }
