@@ -1,6 +1,6 @@
 import styles from './card.module.css';
 
-interface CardItem{
+interface CardDetails{
     title:string,
     description:string,
     region:string,
@@ -8,7 +8,7 @@ interface CardItem{
 }
 
 
-export function Card({title, description, region, redirectTo}:CardItem){
+export function Card({title, description, region, redirectTo}:CardDetails){
 
     const content = (
         <div className={styles.card}>

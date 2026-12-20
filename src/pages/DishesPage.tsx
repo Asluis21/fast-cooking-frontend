@@ -37,7 +37,7 @@ export function DishesPage(){
 
         <div className="row mt-4">
             <Title 
-                title="Dishes" 
+                text="Dishes" 
                 subtitle="Every dish fast and easy to you"/>
         
         </div>
@@ -49,7 +49,7 @@ export function DishesPage(){
                         text="Create new Dish" 
                         buttonMode={true}
                         icon={FaPlus} 
-                        redirectTo="/save" />
+                        redirectTo="/save-dish" />
                 </div>
             </div>
         </div>
