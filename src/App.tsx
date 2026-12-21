@@ -11,7 +11,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/dishes" replace />} />
         <Route path="/dishes" element={<DishesPage />} />
-        <Route path="/save-dish" element={<SaveDishPage />} />
+        <Route path="/dish/:id/edit" element={<SaveDishPage />} />
+        <Route path="/dish/create" element={<SaveDishPage />} />
       </Routes>
     </div>
   )

@@ -1,0 +1,8 @@
+.popup {
+    position: absolute;
+    top: 100%;          /* directly under the input box */
+    left: 0;            /* aligned with the input's left edge */
+    z-index: 10;
+    margin-top: 4px;
+    text-align: left;   /* don't inherit text-align: center from the page */
+}

@@ -9,7 +9,13 @@ interface SelectDetails{
     value:string,
 }
 
-export function Select({name, label, items, value, onChange} : SelectDetails){
+export function Select({
+    name, 
+    label, 
+    items, 
+    value, 
+    onChange
+} : SelectDetails){
 
     return (
         <div className={`${styleInput.inputBox}`}>
@@ -22,12 +28,12 @@ export function Select({name, label, items, value, onChange} : SelectDetails){
             <select 
                 className="form-control" 
                 id={name} 
-                name={name} 
-                defaultValue="" 
+                name={name}
                 value={value}
                 onChange={e => onChange(e.target.value)}
             >
                 <option value="" disabled>Choose...</option>
+                
                 {items.map(i => {
                     return (
                         <option key={i} value={i}>{textHelper(i)}</option>

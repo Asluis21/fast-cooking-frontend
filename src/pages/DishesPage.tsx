@@ -30,8 +30,6 @@ export function DishesPage(){
         return <p>No dishes available</p>
     }
 
-    console.log(data)
-
     return (
         <>
 
@@ -49,7 +47,7 @@ export function DishesPage(){
                         text="Create new Dish" 
                         buttonMode={true}
                         icon={FaPlus} 
-                        redirectTo="/save-dish" />
+                        redirectTo={"/dish/create"} />
                 </div>
             </div>
         </div>
@@ -62,7 +60,7 @@ export function DishesPage(){
                 <div className="col-12 col-sm-6 col-md-4" key={d.id}>
                     <Card 
                         title={d.name} 
-                        description={d.description}
+                        description={d.description ?? ""}
                         region={d.region.charAt(0) + d.region.substring(1).toLowerCase()}
                         /> 
                 </div>
