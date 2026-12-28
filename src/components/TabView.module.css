@@ -1,0 +1,7 @@
+.linkCustome{
+    color: var(--text-color);
+}
+
+.linkCustome:hover{
+    color: var(--button-background-hover);
+}

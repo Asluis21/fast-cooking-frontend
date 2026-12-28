@@ -30,6 +30,8 @@ export function DishesPage(){
         return <p>No dishes available</p>
     }
 
+    console.log(data);
+
     return (
         <>
 
@@ -54,7 +56,7 @@ export function DishesPage(){
 
         <div className="row g-3">
 
-
+            
             {data.map(d => (
             
                 <div className="col-12 col-sm-6 col-md-4" key={d.id}>
@@ -62,6 +64,7 @@ export function DishesPage(){
                         title={d.name} 
                         description={d.description ?? ""}
                         region={d.region.charAt(0) + d.region.substring(1).toLowerCase()}
+                        redirectTo={`/dish/${d.id}`}
                         /> 
                 </div>
             ))}

@@ -7,8 +7,10 @@ import { InputTextArea } from "../components/InputTextArea";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { dishService, type DishRequest } from "../service/dishService";
 import { useNavigate, useParams } from "react-router-dom";
-import { durationToTime, timeToDuration } from "../helper/TextHelper";
+import { durationToTime, textHelper, timeToDuration } from "../helper/TextHelper";
 import { Button } from "../components/Button";
+import { TabView } from "../components/TabView";
+import { TabItem } from "../components/TabItem";
 
 export function SaveDishPage(){
 
@@ -97,63 +99,75 @@ export function SaveDishPage(){
                 </div>
             </div>
 
-            <div className="row pb-4">
-                <div className="col-12">
-                    <InputText
-                        label="Dish name"
-                        name="name"
-                        autofocus={true}
-                        onChange={setDishName}
-                        value={dishName}
-                    />
-                </div>
-            </div>
+            <TabView>
+                <TabItem 
+                    title="Main Details"
+                    idTab="main-detais">
+                        <div className="row pb-4">
+                            <div className="col-12">
+                                <InputText
+                                    label="Dish name"
+                                    name="name"
+                                    autofocus={true}
+                                    onChange={setDishName}
+                                    value={dishName}
+                                />
+                            </div>
+                        </div>
 
-            <div className="row pb-4">
-                <div className="col-12 col-sm-6">
-                    <Select
-                        name="region"
-                        label="region"
-                        items={regions}
-                        onChange={setRegion}
-                        value={region}
-                    />
-                </div>
-                
-                <div className="col-12 col-sm-6">
-                    
-                    <TimePicker
-                        label="preparation time"
-                        name="preparation-time"
-                        onChange={setPreparationTime}
-                        value={preparationTime}
-                    />
-                </div>
-            </div>
+                        <div className="row pb-4">
+                            <div className="col-12 col-sm-6">
+                                <Select
+                                    name="region"
+                                    label="region"
+                                    items={regions}
+                                    onChange={setRegion}
+                                    value={region}
+                                />
+                            </div>
+                            
+                            <div className="col-12 col-sm-6">
+                                
+                                <TimePicker
+                                    label="preparation time"
+                                    name="preparation-time"
+                                    onChange={setPreparationTime}
+                                    value={preparationTime}
+                                />
+                            </div>
+                        </div>
 
-            <div className="row pb-4">
-                <div className="col-12">
-                    <InputTextArea
-                        label="description"
-                        name="description"
-                        onChange={setDescription}
-                        value={description}
-                    />
-                </div>
-            </div>
+                        <div className="row pb-4">
+                            <div className="col-12">
+                                <InputTextArea
+                                    label="description"
+                                    name="description"
+                                    onChange={setDescription}
+                                    value={description}
+                                />
+                            </div>
+                        </div>
 
-            <div className="row pb-4">
-                <div className="col-12">
-                    {(saveError || error) && (
-                        <p className="text-danger">{(saveError ?? error)?.message}</p>
-                    )}
-                    <Button
-                        text={isSaving ? "Saving..." : isEdit ? "Save changes" : "Create Dish"}
-                        onClick={handleSave}
-                        disabled={isSaving || !isValid}
-                    />
-                </div>
-            </div>
+                        <div className="row pb-4">
+                            <div className="col-12">
+                                {(saveError || error) && (
+                                    <p className="text-danger">{(saveError ?? error)?.message}</p>
+                                )}
+                                <Button
+                                    text={isSaving ? "Saving..." : isEdit ? "Save changes" : "Create Dish"}
+                                    onClick={handleSave}
+                                    disabled={isSaving || !isValid}
+                                />
+                            </div>
+                        </div>
+                    </TabItem>
+
+                    <TabItem 
+                        idTab="recipe"
+                        title={textHelper("recipe")}>
+                            WORKIGN ON IT
+                    </TabItem>
+            </TabView>
         </>
     )
 }
