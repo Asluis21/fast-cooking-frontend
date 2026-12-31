@@ -5,12 +5,27 @@ import { apiFetch } from "../api/client";
 export interface DishResponse {
     id:number,
     name:string,
-    description:string,
     region:string,
+    description: string | null
+    preparationTime: string   // ISO duration, e.g. "PT1M"
 }
+
+export interface DishRequest {
+    name:string,
+    region:string,
+    description: string | null
+    preparationTime: string   // ISO duration, e.g. "PT1M"
+}
+
+
 
 export const dishService = {
 
-    getAll:() => apiFetch<DishResponse[]>("/dishes")
-
+    getAll:() => apiFetch<DishResponse[]>("/dishes"),
+    findById:(id : number) => apiFetch<DishResponse>(`/dishes/${id}`),
+    save:(dish : DishRequest, id?: number) => 
+        id 
+            ? apiFetch<DishResponse>(`/dishes/${id}`, {method:"PUT", body: JSON.stringify(dish)})
+            : apiFetch<DishResponse>(`/dishes`, {method: "POST", body:JSON.stringify(dish)}), 
+    
 };

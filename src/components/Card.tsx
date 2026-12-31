@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styles from './card.module.css';
 
 interface CardDetails{
@@ -21,9 +22,9 @@ export function Card({title, description, region, redirectTo}:CardDetails){
 
     if(redirectTo){
         return (
-            <a href={redirectTo} className={styles.link}>
+            <Link to={redirectTo} className={styles.link}>
                 {content}
-            </a>
+            </Link>
         )
     }
 

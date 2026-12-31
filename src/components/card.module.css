@@ -27,3 +27,8 @@
     font-size: var(--text-size);
     color: var(--text-color);
 }
+
+.link{
+    text-decoration: none;
+    color: inherit;
+}

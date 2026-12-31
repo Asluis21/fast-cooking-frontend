@@ -1,0 +1,10 @@
+.btnCustom{
+    background-color: var(--button-background) !important;
+    border-color: var(--button-background); 
+    color: var(--button-color) !important;
+    
+}
+
+.btnCustom:hover{
+    background-color: var(--button-background-hover);
+}
