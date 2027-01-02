@@ -1,0 +1,18 @@
+.activeCustome .pagelinkCustome{
+    background-color: var(--button-background) !important; 
+    border-color: var(--button-background) !important; 
+    border: none !important;
+    border-radius: var(--border-radius-circular-pagination) !important;
+}
+
+.pageLinkCustome {
+    color: var(--text-color) !important;
+    border: none !important;
+    border-radius: var(--border-radius-circular-pagination) !important;
+    margin-left: 10px !important;
+}
+
+
+.pageLinkCustome:hover{
+    background-color: var(--button-color);
+}

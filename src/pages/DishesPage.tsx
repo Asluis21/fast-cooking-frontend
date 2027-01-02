@@ -5,14 +5,19 @@ import { Card } from "../components/Card";
 import { Title } from "../components/Title";
 import { Link } from "../components/Link";
 import { FaPlus } from "react-icons/fa";
+import { Pagination } from "../components/Pagination";
+import { useState } from "react";
 
 
 export function DishesPage(){
 
+    const [page, setPage] = useState(0);
+
     const {data, isPending, error} = useQuery({
-        queryKey: ["dishes"],
-        queryFn: dishService.getAll,
+        queryKey: ["dishes", page],
+        queryFn: () => dishService.getAll(page),
     })
+
 
 
     if(isPending){
@@ -26,15 +31,12 @@ export function DishesPage(){
         else return <p>Can't reach the server</p> 
     }
 
-    if(data.length === 0) {
+    if(data.content.length === 0) {
         return <p>No dishes available</p>
     }
 
-    console.log(data);
-
     return (
         <>
-
         <div className="row mt-4">
             <Title 
                 text="Dishes" 
@@ -57,7 +59,7 @@ export function DishesPage(){
         <div className="row g-3">
 
             
-            {data.map(d => (
+            {data.content.map(d => (
             
                 <div className="col-12 col-sm-6 col-md-4" key={d.id}>
                     <Card 
@@ -68,6 +70,15 @@ export function DishesPage(){
                         /> 
                 </div>
             ))}
+        </div>
+
+        <div className="row">
+
+            <div className="col-12 my-4">
+                <div className="d-flex justify-content-center">
+                    <Pagination currentPage={data.page} totalPages={data.totalPages} onPageChange={(page) => setPage(page)}/>
+                </div>
+            </div>
         </div>
 
         </>
